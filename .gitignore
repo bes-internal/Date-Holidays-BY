@@ -1,6 +1,10 @@
 /dev/local
-/local
 
 #build
 /.build/
+/Build
+/_build/
+/_build_params
+/blib/
+/MYMETA.*
 Date-Holidays-*

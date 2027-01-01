@@ -1,7 +1,10 @@
 #!perl
-`perl dev/exec.pl dzil clean`;
-require "./local/lib/perl5/File/Path/Tiny.pm";
-File::Path::Tiny::rm("dev/local");
-if (-l "local") {unlink "local" or die $@;}
+use strict;
+use warnings;
+use File::Path qw(remove_tree);
+
+system('perl', 'dev/exec.pl', 'minil', 'clean', '-y') if -x 'dev/local/bin/minil';
+remove_tree('.build') if -d '.build';
+remove_tree('dev/local') if -d 'dev/local';
 
 print "done\n";

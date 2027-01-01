@@ -1,6 +1,8 @@
+{{$NEXT}}
+
 4.202700	2027-01-01
 	* version format changed to decimal MAJOR.YYYYPP (4.202700) for PAUSE/CPAN compatibility
-	develop: enable strict version check (Test::Version is_strict = 1)
+	develop: switched from Dist::Zilla to Minilla, strict version check in xt/version.t
 
 3.2027.0	2026-10-21
 	+ exact dates for 1992-2012
