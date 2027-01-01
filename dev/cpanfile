@@ -1,5 +1,6 @@
 requires 'Minilla';
 requires 'CPAN::Uploader';
+requires 'Config::Identity';
 requires 'Module::BumpVersion';
 requires 'Version::Next';
 requires 'Software::License::Perl_5';
