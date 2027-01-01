@@ -1,0 +1,27 @@
+DEVELOP & CPAN RELEASE
+
+Install cpm from CPAN (once per Perl), then dev dependencies into dev/local:
+	cpan App::cpm                           # or: cpanm App::cpm
+	perl dev/dev.pl
+
+Test:
+	prove -lv t/                            # quick unit tests
+	perl dev/exec.pl minil test             # t/ in build dir
+	perl dev/exec.pl minil test --release   # t/ + xt/version.t + meta/pod/min-perl
+
+Build & check locally (updates Build.PL, META.json, README.md):
+	perl dev/exec.pl minil build
+	perl dev/exec.pl minil dist             # builds .tar.gz with META.yml & MANIFEST
+	perl dev/exec.pl minil clean -y         # remove build artifacts, keep dev/local
+
+Release to CPAN (all changes committed, notes under {{$NEXT}} in Changes):
+	perl dev/exec.pl minil release --dry-run
+	perl dev/exec.pl minil release          # bumps version, builds, tests, uploads, commits, tags v<VER> & pushes origin
+
+Or two-step release (review diff / commit before upload):
+	perl dev/exec.pl minil prepare <VER>    # updates $VERSION, Changes, Build.PL, META.json, README.md
+	# review git diff, commit
+	perl dev/exec.pl minil release --skip-prepare
+
+Clean everything (build artifacts + dev/local):
+	perl dev/clean-dev.pl
